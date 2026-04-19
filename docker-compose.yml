@@ -1,0 +1,24 @@
+version: '3.8'
+
+name: know-me-agent
+
+services:
+  supabase-db:
+    image: pgvector/pgvector:pg16
+    container_name: know-me-db
+    environment:
+      POSTGRES_DB: postgres
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - '54322:5432'
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U postgres']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  pgdata:
